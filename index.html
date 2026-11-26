@@ -80,6 +80,9 @@ textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px;borde
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .nota{font-size:14px;color:var(--muted);text-align:center;margin:12px 0 0}
+.limpar{background:none;border:0;font:500 14px "Archivo",sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 12px}
+.limpar.confirma{color:var(--erro);font-weight:600}
+.limpar:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 .erro{color:var(--erro);font-size:14px;margin:8px 0 0;display:none}
 .q.falta{border-color:var(--erro)}.q.falta .erro{display:block}
 
@@ -191,6 +194,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
     <button class="btn" type="submit">Terminei, enviar respostas
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <p class="nota">O que tu escreve fica salvo neste aparelho até enviar.</p>
+    <p class="nota"><button class="limpar" id="limpar" type="button">Limpar respostas</button></p>
   </div>
 </form>
 
@@ -281,6 +285,24 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
     aviso.textContent="";
     form.hidden=true;envio.classList.add("on");
     envio.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* Limpar respostas: pede um segundo toque pra confirmar */
+  const limpar=document.getElementById("limpar");let tempo;
+  limpar.addEventListener("click",()=>{
+    if(!limpar.classList.contains("confirma")){
+      limpar.classList.add("confirma");limpar.textContent="Toca de novo pra apagar tudo";
+      tempo=setTimeout(()=>{limpar.classList.remove("confirma");limpar.textContent="Limpar respostas"},4000);
+      return;
+    }
+    clearTimeout(tempo);
+    form.reset();
+    try{localStorage.removeItem(CHAVE)}catch(e){}
+    document.getElementById("q-nome").classList.remove("falta");
+    atualiza();
+    limpar.classList.remove("confirma");limpar.textContent="Respostas apagadas";
+    setTimeout(()=>{limpar.textContent="Limpar respostas"},2500);
+    window.scrollTo({top:0,behavior:"smooth"});
   });
 
   document.getElementById("voltar").addEventListener("click",()=>{envio.classList.remove("on");form.hidden=false;form.scrollIntoView({behavior:"smooth"})});
