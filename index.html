@@ -201,10 +201,10 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
 <section id="envio" aria-live="polite">
   <div class="pronto">
     <h2>Valeu! Falta só enviar.</h2>
-    <p id="resumo">Toca em “Enviar pelo WhatsApp” e escolhe o Darisch na lista de contatos.</p>
+    <p id="resumo">Toca em “Enviar pelo WhatsApp”: a conversa com o Darisch já abre com tudo escrito, é só enviar.</p>
     <textarea id="texto" readonly aria-label="Respostas"></textarea>
     <div class="bts">
-      <a class="btn" id="zap" href="https://api.whatsapp.com/send">Enviar pelo WhatsApp</a>
+      <a class="btn" id="zap" href="https://wa.me/5551991461596">Enviar pelo WhatsApp</a>
     </div>
     <p class="nota" id="aviso"></p>
     <p class="nota"><button class="btn sec" id="voltar" type="button" style="min-height:44px;width:auto">Voltar e editar</button></p>
@@ -219,6 +219,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
   const PARES=[["Séria","Descontraída"],["Jovem","Experiente"],["Tradicional","Moderna"],["Simples","Sofisticada"],["Popular","Exclusiva"]];
   const LUGARES=["Instagram","Carro","Uniforme","Fachada","Documentos","Embalagem","Site","Cartão de visita"];
   const CHAVE="briefing-logo-v1";
+  const FONE="5551991461596";
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   document.getElementById("escala").innerHTML=PARES.map((p,i)=>
@@ -280,8 +281,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
     const partes=qs.map((q,i)=>{const v=valor(q);if(!v)vazias++;return `*${i+1}. ${q.dataset.t}*\n${v||"(sem resposta)"}`});
     const msg=`*Briefing de logo* — ${nome.value.trim()}\n\n`+partes.join("\n\n");
     texto.value=msg;
-    zap.href="https://api.whatsapp.com/send?text="+encodeURIComponent(msg);
-    resumo.textContent=(vazias?`Ficaram ${vazias} sem resposta, mas tudo bem, pode enviar assim. `:"")+"Toca em “Enviar pelo WhatsApp” e escolhe o Darisch na lista de contatos.";
+    zap.href="https://wa.me/"+FONE+"?text="+encodeURIComponent(msg);
+    resumo.textContent=(vazias?`Ficaram ${vazias} sem resposta, mas tudo bem, pode enviar assim. `:"")+"Toca em “Enviar pelo WhatsApp”: a conversa com o Darisch já abre com tudo escrito, é só enviar.";
     aviso.textContent="";
     form.hidden=true;envio.classList.add("on");
     envio.scrollIntoView({behavior:"smooth",block:"start"});
